@@ -84,6 +84,27 @@ def Demo():
     except Exception as e:
         print(e)
 
+    print(f"\n==== Demo3: UserID2, UserID3 trying to book overlapping seats concurrently ========")
+    
+    from concurrent.futures import ThreadPoolExecutor
+    
+    def user2_task():
+        try:
+            booking = booking_service_class_obj.createBooking("UserID2", show1, ["s1-3", "s1-4"])
+            booking_service_class_obj.confirmBooking(booking, PaymentType.CARD)
+        except Exception as e:
+            print(f"UserID2 failed: {e}")
+    
+    def user3_task():
+        try:
+            booking = booking_service_class_obj.createBooking("UserID3", show1, ["s1-4", "s1-5"])
+            booking_service_class_obj.confirmBooking(booking, PaymentType.CARD)
+        except Exception as e:
+            print(f"UserID3 failed: {e}")
+            
+    with ThreadPoolExecutor(max_workers=2, thread_name_prefix="ThreadWorker") as executor:
+        executor.submit(user2_task)
+        executor.submit(user3_task)
 
 
 Demo()
