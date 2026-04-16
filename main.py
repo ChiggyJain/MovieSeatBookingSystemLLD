@@ -1,4 +1,5 @@
 
+from datetime import datetime, timedelta
 from repository import(
     TheatreRepository, 
     MovieRepository,
@@ -34,7 +35,7 @@ def Demo():
     # service classes object
     theatre_service_class_obj = TheatreService(threatre_repository_class_obj)
     movie_service_class_obj = MovieService(movie_repository_class_obj)
-    show_service_class_obj = ShowService(show_repository_class_obj)
+    show_service_class_obj = ShowService(show_repository_class_obj, TheatreRepository, MovieRepository)
     booking_service_class_obj = BookingService(inmemory_lock_provider_class_obj, booking_repository_class_obj)
 
     # creating theatre
@@ -63,6 +64,17 @@ def Demo():
     theatre_service_class_obj.addSeat(threatreId, screenId, ReclinerSeat("s1-9", 300))
     theatre_service_class_obj.addSeat(threatreId, screenId, ReclinerSeat("s1-10", 300))
 
+    # creating movie
+    movieId = "m1"
+    movieName = "Interstellar"
+    durationMin = 100
+    movie_added_status = MovieService.createMovie(movieId, movieName, durationMin)
+
+    # scheduling the show details
+    showId = "show1"
+    startDateTime = (datetime.now()).strftime("%Y-%m-%d %H:%M:%S")
+    endDateTime = (datetime.now()) + timedelta(hours=2).strftime("%Y-%m-%d %H:%M:%S")
+    show1 = show_service_class_obj.createShow(showId, threatreId, screenId, movieId, startDateTime, endDateTime)
 
 
 

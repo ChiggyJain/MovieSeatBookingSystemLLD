@@ -7,10 +7,12 @@ class Screen:
         self.screen_id = screen_id
         self.screen_name = screen_name
         self.seats = {}
-        
-    def addSeat(self, seat_class_obj: Seat):
-        self.seats[seat_class_obj.seat_id] = seat_class_obj
 
+    def getScreenId(self):
+        return self.screen_id
+        
     def getSeats(self):
         return self.seats.values()
     
+    def addSeat(self, seat_class_obj: Seat):
+        self.seats[seat_class_obj.seat_id] = seat_class_obj

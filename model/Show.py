@@ -13,9 +13,14 @@ class Show:
         self.start_datetime = start_datetime
         self.end_datetime = end_datetime
     
-    def getSeats(self):
-        return self.screen_class_obj.getSeats()
-
+    def printShowDetailsById(self, show_id: str):
+        if self.show_id == show_id:
+            print(f"ShowID: {show_id}, ThreatreID: {self.theatre_class_obj.getTheatreId()}, ScreenID: {self.screen_class_obj.getScreenId()}, MovieID: {self.movie_class_obj.getMovieId()}, StartTime: {self.start_datetime}, EndTime: {self.end_datetime}")
+        else:
+            print(f"No show details")
+    
     def getShowId(self):
         return self.show_id
     
+    def getSeats(self):
+        return self.screen_class_obj.getSeats()
