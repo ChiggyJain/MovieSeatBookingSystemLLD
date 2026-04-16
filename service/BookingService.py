@@ -1,18 +1,19 @@
 
 from strategy.locking import LockProvider
 from repository import BookingRepository
-from model import Show
-from typing import List
-from model import Booking
-import uuid
+from model import (
+    Show,
+    Booking
+)
 from enums import BookingStatus
 from enums.PaymentType import PaymentType
 from strategy.payment import PaymentStrategyFactory
-
+import uuid
+from typing import List
 
 class BookingService:
     
-    def __init__(self, lock_provider_class_obj: LockProvider, booking_repository_class_obj:BookingRepository):
+    def __init__(self, lock_provider_class_obj: LockProvider, booking_repository_class_obj: BookingRepository):
         self.lock_provider_class_obj = lock_provider_class_obj
         self.booking_repository_class_obj = booking_repository_class_obj
         # 5 seconds
