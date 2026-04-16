@@ -1,5 +1,5 @@
 
-from model import Theatre
+from model.Theatre import Theatre
 
 class TheatreRepository:
 

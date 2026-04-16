@@ -1,5 +1,5 @@
 
-from model import Movie
+from model.Movie import Movie
 
 class MovieRepository:
 

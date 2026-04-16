@@ -1,5 +1,5 @@
 
-from model import Booking
+from model.Booking import Booking
 
 class BookingRepository:
 

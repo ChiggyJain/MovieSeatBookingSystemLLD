@@ -1,5 +1,5 @@
 
-from model import Show
+from model.Show import Show
 
 class ShowRepository:
 
