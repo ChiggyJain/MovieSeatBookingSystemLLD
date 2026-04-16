@@ -28,14 +28,14 @@ class InMemoryLockProvider(LockProvider):
     def tryLock(self, key: str, user_id: str, ttlms: int) -> bool:
         curTimeStampInSeconds = int(time.time())
         new_expiry_class_obj = Expiry(curTimeStampInSeconds+ttlms, user_id)
-        existing_expiry_class_obj = None
         if key not in self.locks:
             self.locks[key] = new_expiry_class_obj
+            return True
         else:
             existing_expiry_class_obj = self.locks[key]
             if existing_expiry_class_obj.deadline<=curTimeStampInSeconds:
                 self.locks[key] = existing_expiry_class_obj
-        return new_expiry_class_obj == existing_expiry_class_obj
+            return new_expiry_class_obj == existing_expiry_class_obj
 
     
     def unlock(self, key: str):

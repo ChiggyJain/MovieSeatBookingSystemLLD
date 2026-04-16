@@ -72,14 +72,17 @@ def Demo():
     endDateTime = (datetime.now() + timedelta(hours=2)).strftime("%Y-%m-%d %H:%M:%S")
     show1 = show_service_class_obj.createShow(showId, threatreId, screenId, movieId, startDateTime, endDateTime)
 
-    print(f"==== Demo1: Search Shows for Movie ========")
+    print(f"\n==== Demo1: Search Shows for Movie ========")
     show_list = show_service_class_obj.getShowByMovieTitle("Interstellar")
     for eachShowDetails in show_list:
         print(eachShowDetails)
 
-    print(f"==== Demo2: UserID1 book seats ========")
-    booking_class_obj1 = booking_service_class_obj.createBooking("UserID1", show1, ["s1-1", "s1-2"])
-    booking_service_class_obj.confirmBooking(booking_class_obj1, PaymentType.CARD)
+    print(f"\n==== Demo2: UserID1 trying to book seats ========")
+    try:
+        booking_class_obj1 = booking_service_class_obj.createBooking("UserID1", show1, ["s1-1", "s1-2"])
+        booking_service_class_obj.confirmBooking(booking_class_obj1, PaymentType.CARD)
+    except Exception as e:
+        print(e)
 
 
 
