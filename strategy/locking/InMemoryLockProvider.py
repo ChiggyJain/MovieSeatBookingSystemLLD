@@ -11,7 +11,7 @@ class Expiry:
 
 class InMemoryLockProvider(LockProvider):
 
-    def __init_(self):
+    def __init__(self):
         self.locks = {}
         self.run()
 
