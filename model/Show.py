@@ -16,4 +16,6 @@ class Show:
     def getSeats(self):
         return self.screen_class_obj.getSeats()
 
+    def getShowId(self):
+        return self.show_id
     
