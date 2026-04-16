@@ -1,25 +1,20 @@
 
 from datetime import datetime, timedelta
-from repository import(
-    TheatreRepository, 
-    MovieRepository,
-    ShowRepository,
-    BookingRepository
-)
-from service import (
-    TheatreService,
-    MovieService,
-    ShowService,
-    BookingService
-)
-from strategy.locking import (
-    InMemoryLockProvider
-)
-from model import (
-    Screen,
-    RegularSeat,
-    ReclinerSeat
-)
+from repository.TheatreRepository import TheatreRepository
+from repository.MovieRepository import MovieRepository
+from repository.ShowRepository import ShowRepository
+from repository.BookingRepository import BookingRepository
+
+from service.TheatreService import TheatreService
+from service.MovieService import MovieService
+from service.ShowService import ShowService
+from service.BookingService import BookingService
+
+from strategy.locking.InMemoryLockProvider import InMemoryLockProvider
+from model.Screen import Screen
+from model.RegularSeat import RegularSeat
+from model.ReclinerSeat import ReclinerSeat
+
 
 def Demo():
 
