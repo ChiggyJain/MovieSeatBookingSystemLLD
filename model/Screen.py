@@ -19,3 +19,13 @@ class Screen:
     
     def addSeat(self, seat_class_obj: Seat):
         self.seats[seat_class_obj.seat_id] = seat_class_obj
+
+    def getSeatIds(self, screen_id: str):
+        seatIds = []
+        if self.screen_id == screen_id:
+           seat_class_obj_list = self.getSeats()
+           if seat_class_obj_list!=None:
+               for each_seat_class_obj in seat_class_obj_list:
+                   seatIds.append(each_seat_class_obj.getSeatId())
+        return seatIds
+                
