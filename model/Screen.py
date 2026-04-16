@@ -23,9 +23,9 @@ class Screen:
     def getSeatIds(self, screen_id: str):
         seatIds = []
         if self.screen_id == screen_id:
-           seat_class_obj_list = self.getSeats()
-           if seat_class_obj_list!=None:
-               for each_seat_class_obj in seat_class_obj_list:
-                   seatIds.append(each_seat_class_obj.getSeatId())
+            seat_class_obj_list = self.getSeats()
+            if seat_class_obj_list!=None:
+                for each_seat_class_obj in seat_class_obj_list:
+                    seatIds.append(each_seat_class_obj.getSeatId())
         return seatIds
                 

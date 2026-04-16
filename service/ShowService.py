@@ -30,7 +30,7 @@ class ShowService:
                 showId = each_show_class_obj.getShowId()
                 threatreId = each_show_class_obj.theatre_class_obj.getThreatreId()
                 screenId = each_show_class_obj.screen_class_obj.getScreenId()
-                seatIds = each_show_class_obj.screen_class_obj.getSeats()
+                seatIds = each_show_class_obj.screen_class_obj.getSeatIds(screenId)
                 movieId = each_show_class_obj.movie_class_obj.getMovieId()
                 show_list.append(
                     f"ShowID: {showId}, ThreatreID: {threatreId}, ScreenID: {screenId}, SeatIDs: {seatIds}, MovieID: {movieId}, ShowTime: {each_show_class_obj.getShowTime()}"
