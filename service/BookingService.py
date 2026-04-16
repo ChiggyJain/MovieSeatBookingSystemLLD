@@ -31,7 +31,6 @@ class BookingService:
         totalPrice = 0
         for eachSetupSeatClassObj in show_class_obj.getSeats():
             if eachSetupSeatClassObj.getSeatId() in seatIds:
-                print(f"eachSetupSeatClassObj.getSeatPrice(): {eachSetupSeatClassObj.getSeatPrice()}")
                 totalPrice+= eachSetupSeatClassObj.getSeatPrice()
 
         # creating booking model object
