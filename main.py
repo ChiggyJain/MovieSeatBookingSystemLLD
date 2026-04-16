@@ -89,7 +89,7 @@ def Demo():
     from concurrent.futures import ThreadPoolExecutor
     
     def user2_task():
-        print(f"\n==== Demo3.1 UserID2 trying to book overlapping seats concurrently ========")
+        # print(f"\n==== Demo3.1 UserID2 trying to book seats concurrently ========")
         try:
             booking = booking_service_class_obj.createBooking("UserID2", show1, ["s1-3", "s1-4"])
             booking_service_class_obj.confirmBooking(booking, PaymentType.CARD)
@@ -97,7 +97,7 @@ def Demo():
             print(e)
     
     def user3_task():
-        print(f"\n==== Demo3.2 UserID3 trying to book overlapping seats concurrently ========")
+        # print(f"\n==== Demo3.2 UserID3 trying to book seats concurrently ========")
         try:
             booking = booking_service_class_obj.createBooking("UserID3", show1, ["s1-4", "s1-5"])
             booking_service_class_obj.confirmBooking(booking, PaymentType.CARD)
