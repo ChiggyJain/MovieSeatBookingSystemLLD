@@ -34,10 +34,7 @@ class BookingService:
                 totalPrice+= eachSetupSeatClassObj.getSeatPrice()
 
         # creating booking model object
-        booking_class_obj = Booking(
-            str(uuid.uuid4()), user_id, show_class_obj,
-            seatIds, BookingStatus.CREATED, None, totalPrice
-        )
+        booking_class_obj = Booking(str(uuid.uuid4()), user_id, show_class_obj, seatIds, BookingStatus.CREATED, None, totalPrice)
         self.booking_repository_class_obj.save(booking_class_obj)
         print(f"BookingCreated: {booking_class_obj.getBookingDetails()}")
 
