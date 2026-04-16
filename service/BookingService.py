@@ -1,13 +1,11 @@
 
-from strategy.locking import LockProvider
-from repository import BookingRepository
-from model import (
-    Show,
-    Booking
-)
-from enums import BookingStatus
+from strategy.locking.LockProvider import LockProvider
+from repository.BookingRepository import BookingRepository
+from model.Show import Show
+from model.Booking import Booking
+from enums.BookingStatus import BookingStatus
 from enums.PaymentType import PaymentType
-from strategy.payment import PaymentStrategyFactory
+from strategy.payment.PaymentStrategyFactory import PaymentStrategyFactory
 import uuid
 from typing import List
 

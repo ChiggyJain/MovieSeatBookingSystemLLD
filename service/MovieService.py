@@ -1,6 +1,6 @@
 
-from repository import MovieRepository
-from model import Movie
+from repository.MovieRepository import MovieRepository
+from model.Movie import Movie
 
 class MovieService:
 

@@ -1,12 +1,8 @@
 
-from repository import (
-    ShowRepository,
-    TheatreRepository,
-    MovieRepository
-)
-from model import (
-    Show
-)
+from repository.ShowRepository import ShowRepository
+from repository.TheatreRepository import TheatreRepository
+from repository.MovieRepository import MovieRepository
+from model.Show import Show
 
 
 class ShowService:

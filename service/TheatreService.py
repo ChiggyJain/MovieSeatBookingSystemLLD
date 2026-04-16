@@ -1,10 +1,10 @@
 
-from repository import TheatreRepository
-from model import Show
-from model import Movie
-from model import Theatre
-from model import Screen
-from model import Seat
+from repository.TheatreRepository import TheatreRepository
+from model.Show import Show
+from model.Movie import Movie
+from model.Theatre import Theatre
+from model.Screen import Screen
+from model.Seat import Seat
 
 class TheatreService:
 
