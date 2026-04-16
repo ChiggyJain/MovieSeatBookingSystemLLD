@@ -1,11 +1,17 @@
 
 from enums import SeatType
+import Seat
 
-class RegularSeat:
+class RegularSeat(Seat):
 
     def __init__(self, seat_id: str, price: int):
         super().__init__(seat_id, price)
     
-    def getType():
+    def getSeatId(self):
+        return self.seat_id
+    
+    def getType(self):
         return SeatType.REGULAR
     
+    def getSeatPrice(self):
+        return self.price
