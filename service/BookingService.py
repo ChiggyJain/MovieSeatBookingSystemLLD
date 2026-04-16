@@ -5,7 +5,7 @@ from model.Show import Show
 from model.Booking import Booking
 from enums.BookingStatus import BookingStatus
 from enums.PaymentType import PaymentType
-from strategy.payment.PaymentStrategyFactory import PaymentStrategyFactory
+from factory.PaymentStrategyFactory import PaymentStrategyFactory
 import uuid
 from typing import List
 
