@@ -27,5 +27,15 @@ class ShowService:
         self.show_repositoy_class_obj.get(show_id)
 
     def getShowByMovieTitle(self, movie_title: str):
-        # pending work
-        return self.show_repositoy_class_obj.getAll()
+        show_list = []
+        for each_show_class_obj in self.show_repositoy_class_obj.getAll():
+            movieTitle = each_show_class_obj.movie_class_obj.getMovieTitle()
+            if movieTitle == movie_title:
+                showId = each_show_class_obj.getShowId()
+                threatreId = each_show_class_obj.theatre_class_obj.getThreatreId()
+                screenId = each_show_class_obj.screen_class_obj.getScreenId()
+                movieId = each_show_class_obj.movie_class_obj.getMovieId()
+                show_list.append(
+                    f"ShowID: {showId}, ThreatreID: {threatreId}, ScreenID: {screenId}, MovieID: {movieId}, ShowTime: {each_show_class_obj.getShowTime()}"
+                )
+        

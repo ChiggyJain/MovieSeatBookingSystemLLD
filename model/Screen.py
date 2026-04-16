@@ -10,6 +10,9 @@ class Screen:
 
     def getScreenId(self):
         return self.screen_id
+    
+    def getScreenName(self):
+        return self.screen_name
         
     def getSeats(self):
         return self.seats.values()

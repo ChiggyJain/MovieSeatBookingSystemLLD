@@ -21,6 +21,9 @@ class Show:
     
     def getShowId(self):
         return self.show_id
-    
+        
     def getSeats(self):
         return self.screen_class_obj.getSeats()
+    
+    def getShowTime(self):
+        return self.start_datetime + " to " + self.end_datetime

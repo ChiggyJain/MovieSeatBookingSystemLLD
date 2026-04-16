@@ -76,6 +76,10 @@ def Demo():
     endDateTime = (datetime.now()) + timedelta(hours=2).strftime("%Y-%m-%d %H:%M:%S")
     show1 = show_service_class_obj.createShow(showId, threatreId, screenId, movieId, startDateTime, endDateTime)
 
+    print(f"==== Demo1: Search Shows for Movie ========")
+    show_list = show_service_class_obj.getShowByMovieTitle("Interstellar")
+    if show_list!=None:
+        print(f"Show-Details")
 
 
 
