@@ -1,6 +1,6 @@
 
 from enum import Enum
 
-class SeatStatus(str, Enum):
+class SeatType(str, Enum):
     REGULAR = "REGULAR"
     RECLINER = "RECLINER"
