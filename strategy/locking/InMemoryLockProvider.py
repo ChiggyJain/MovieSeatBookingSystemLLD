@@ -4,8 +4,8 @@ import time
 
 class Expiry:
 
-    def __init__(self, dealine: int, owner_user_id: str):
-        self.deadline = self.deadline
+    def __init__(self, deadline: int, owner_user_id: str):
+        self.deadline = deadline
         self.owner_user_id = owner_user_id
 
 
