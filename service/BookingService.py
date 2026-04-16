@@ -53,8 +53,7 @@ class BookingService:
             keyStr = booking_class_obj.show_class_obj.getShowId() + ":" + eachBookingSeatId
             if self.lock_provider_class_obj.isLockExpired(keyStr) or not self.lock_provider_class_obj.isLockedBy(keyStr, booking_class_obj.getBookingUserId()):
                 raise Exception (f"UserID: {booking_class_obj.getBookingUserId()}, SeatID: {eachBookingSeatId} is temporarily unvailable")
-                #print(f"UserID: {booking_class_obj.getBookingUserId()}, SeatID: {eachBookingSeatId} is temporarily unvailable")
-                #break
+                
 
         # setting payment-type in booking class object
         booking_class_obj.setBookingPaymentType(payment_type)        
@@ -74,7 +73,7 @@ class BookingService:
         booking_class_obj.setBookingStatus(BookingStatus.CONFIRMED)
 
         # getting booking details
-        print(f"Booking-Details: {booking_class_obj.getBookingDetails()}")
+        print(f"BookingDetails: {booking_class_obj.getBookingDetails()}")
 
 
 
