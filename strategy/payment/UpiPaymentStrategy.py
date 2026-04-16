@@ -8,5 +8,5 @@ class UpiPaymentStrategy(PaymentStrategy):
         pass
     
     def pay(self, booking_class_obj: Booking) -> bool:
-        print(f"{booking_class_obj.gteBookingDetails()}")
+        print(f"{booking_class_obj.getBookingDetails()}")
         return True
