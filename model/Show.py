@@ -1,9 +1,8 @@
 
-from model import (
-    Theatre,
-    Movie,
-    Screen
-)
+from model.Theatre import Theatre
+from model.Movie import Movie
+from model.Screen import Screen
+
 
 class Show:
 

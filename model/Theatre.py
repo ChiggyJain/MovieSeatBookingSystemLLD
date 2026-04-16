@@ -1,5 +1,5 @@
 
-from model import Screen
+from model.Screen import Screen
 
 class Theatre:
 

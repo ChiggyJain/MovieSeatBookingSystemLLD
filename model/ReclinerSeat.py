@@ -1,6 +1,6 @@
 
-from enums import SeatType
-from model import Seat
+from enums.SeatType import SeatType
+from model.Seat import Seat
 
 class ReclinerSeat(Seat):
 

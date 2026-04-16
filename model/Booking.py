@@ -1,7 +1,7 @@
 
-from enums import BookingStatus
+from enums.BookingStatus import BookingStatus
 from enums.PaymentType import PaymentType
-from model import Show
+from model.Show import Show
 from typing import List
 
 class Booking:

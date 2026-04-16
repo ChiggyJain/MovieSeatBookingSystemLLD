@@ -1,5 +1,5 @@
 
-from model import Seat
+from model.Seat import Seat
 
 class Screen:
 
