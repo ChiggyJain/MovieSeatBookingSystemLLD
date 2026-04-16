@@ -1,7 +1,9 @@
 
-import PaymentStrategy
-import CardPaymentStrategy
-import UpiPaymentStrategy
+from strategy.payment import (
+    PaymentStrategy,
+    CardPaymentStrategy,
+    UpiPaymentStrategy
+)
 
 class PaymentStrategyFactory:
 
