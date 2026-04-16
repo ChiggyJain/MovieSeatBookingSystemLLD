@@ -61,13 +61,14 @@ class BookingService:
         # making payment
         payment_strategy_class_obj.pay(booking_class_obj)
 
-        # unlock all booked seats
-        for eachBookedSeatId in booking_class_obj.getBookingSeatIds():
-            keyStr = booking_class_obj.show_class_obj.getShowId() + ":" + eachBookingSeatId
-            self.lock_provider_class_obj.unlock(keyStr)
-
         # updating booking status
         booking_class_obj.setBookingStatus(BookingStatus.CONFIRMED)
+
+        # unlock all temporary booked seats if payment is not confirmed
+        if booking_class_obj.getBookingStatus()!="CONFIRMED":
+            for eachBookedSeatId in booking_class_obj.getBookingSeatIds():
+                keyStr = booking_class_obj.show_class_obj.getShowId() + ":" + eachBookingSeatId
+                self.lock_provider_class_obj.unlock(keyStr)
 
         # getting booking details
         print(f"BookingDetails: {booking_class_obj.getBookingDetails()}")
