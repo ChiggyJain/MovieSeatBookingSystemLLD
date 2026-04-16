@@ -13,7 +13,7 @@ class InMemoryLockProvider(LockProvider):
 
     def __init__(self):
         self.locks = {}
-        self.run()
+        # self.run()
 
     def run(self):
         while True:
@@ -28,6 +28,7 @@ class InMemoryLockProvider(LockProvider):
     def tryLock(self, key: str, user_id: str, ttlms: int) -> bool:
         curTimeStampInSeconds = int(time.time())
         new_expiry_class_obj = Expiry(curTimeStampInSeconds+ttlms, user_id)
+        existing_expiry_class_obj = None
         if key not in self.locks:
             self.locks[key] = new_expiry_class_obj
         else:

@@ -23,7 +23,9 @@ class BookingService:
         for eachSeatId in seatIds:
             keyStr = show_class_obj.getShowId() + ":" + eachSeatId
             if(not self.lock_provider_class_obj.tryLock(keyStr, user_id, self.ttlms)):
-                raise Exception (f"UserID: {user_id}, SeatID: {eachSeatId} is temporarily unvailable")
+                # raise Exception (f"UserID: {user_id}, SeatID: {eachSeatId} is temporarily unvailable")
+                print(f"UserID: {user_id}, SeatID: {eachSeatId} is temporarily unvailable")
+                break
 
         # calculating total seats price
         totalPrice = 0
@@ -50,7 +52,9 @@ class BookingService:
         for eachBookingSeatId in booking_class_obj.getBookingSeatIds():
             keyStr = booking_class_obj.show_class_obj.getShowId() + ":" + eachBookingSeatId
             if self.lock_provider_class_obj.isLockExpired(keyStr) or not self.lock_provider_class_obj.isLockedBy(keyStr, booking_class_obj.getBookingUserId()):
-                raise Exception (f"UserID: {booking_class_obj.getBookingUserId()}, SeatID: {eachBookingSeatId} is temporarily unvailable")
+                # raise Exception (f"UserID: {booking_class_obj.getBookingUserId()}, SeatID: {eachBookingSeatId} is temporarily unvailable")
+                print(f"UserID: {booking_class_obj.getBookingUserId()}, SeatID: {eachBookingSeatId} is temporarily unvailable")
+                break
 
         # setting payment-type in booking class object
         booking_class_obj.setBookingPaymentType(payment_type)        
