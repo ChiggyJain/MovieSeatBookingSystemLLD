@@ -24,12 +24,18 @@ class Booking:
     def getBookingUserId(self):
         return self.user_id    
     
-    def getBookingSeatId(self):
+    def getBookingSeatIds(self):
         return self.seatIds    
     
     def getBookingStatus(self):
         return self.booking_status
 
+    def getBookingPaymentType(self):
+        return self.payment_type
+    
+    
     def setBookingPaymentType(self, payment_type):
         self.payment_type = payment_type
     
+    def setBookingStatus(self, booking_status):
+        self.booking_status = booking_status

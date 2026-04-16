@@ -7,6 +7,7 @@ from model import Booking
 import uuid
 from enums import BookingStatus
 from enums.PaymentType import PaymentType
+from strategy.payment import PaymentStrategyFactory
 
 
 class BookingService:
@@ -47,9 +48,40 @@ class BookingService:
         if booking_class_obj.getBookingStatus()!=BookingStatus.CREATED:
             raise Exception (f"BookingID: {booking_class_obj.getBookingId()} is not in a valid state for confirmation")
         
-        for eachBookingSeatId in booking_class_obj.getBookingSeatId():
+        for eachBookingSeatId in booking_class_obj.getBookingSeatIds():
             keyStr = booking_class_obj.show_class_obj.getShowId() + ":" + eachBookingSeatId
             if self.lock_provider_class_obj.isLockExpired(keyStr) or not self.lock_provider_class_obj.isLockedBy(keyStr, booking_class_obj.getBookingUserId()):
                 raise Exception (f"UserID: {booking_class_obj.getBookingUserId()}, SeatID: {eachBookingSeatId} is temporarily unvailable")
 
+        # setting payment-type in booking class object
         booking_class_obj.setBookingPaymentType(payment_type)        
+
+        # creating payment strategy class object based on payment-type
+        payment_strategy_class_obj = PaymentStrategyFactory.getPaymentStrategy(booking_class_obj.getBookingPaymentType())
+
+        # making payment
+        payment_strategy_class_obj.pay(booking_class_obj)
+
+        # unlock all booked seats
+        for eachBookedSeatId in booking_class_obj.getBookingSeatIds():
+            keyStr = booking_class_obj.show_class_obj.getShowId() + ":" + eachBookingSeatId
+            self.lock_provider_class_obj.unlock(keyStr)
+
+        # updating booking status
+        booking_class_obj.setBookingStatus(BookingStatus.CONFIRMED)
+
+        # getting booking details
+        print(f"Booking-Details: {booking_class_obj.getBookingDetails()}")
+
+
+
+
+
+
+
+
+
+
+
+
+
