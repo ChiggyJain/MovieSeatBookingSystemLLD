@@ -38,4 +38,5 @@ class ShowService:
                 show_list.append(
                     f"ShowID: {showId}, ThreatreID: {threatreId}, ScreenID: {screenId}, MovieID: {movieId}, ShowTime: {each_show_class_obj.getShowTime()}"
                 )
+        return show_list
         
