@@ -14,6 +14,7 @@ from strategy.locking.InMemoryLockProvider import InMemoryLockProvider
 from model.Screen import Screen
 from model.RegularSeat import RegularSeat
 from model.ReclinerSeat import ReclinerSeat
+from enums.PaymentType import PaymentType
 
 
 def Demo():
@@ -76,8 +77,10 @@ def Demo():
     for eachShowDetails in show_list:
         print(eachShowDetails)
 
-    print(f"==== Demo2: user book seats ========")
-    booking_class_obj = booking_service_class_obj.createBooking("UserID1", show1, ["s1-1", "s1-2"])
+    print(f"==== Demo2: UserID1 book seats ========")
+    booking_class_obj1 = booking_service_class_obj.createBooking("UserID1", show1, ["s1-1", "s1-2"])
+    booking_service_class_obj.confirmBooking(booking_class_obj1, PaymentType.CARD)
+
 
 
 Demo()
