@@ -1,6 +1,6 @@
 
 from enums import SeatType
-import Seat
+from model import Seat
 
 class RegularSeat(Seat):
 

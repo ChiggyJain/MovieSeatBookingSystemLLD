@@ -1,7 +1,9 @@
 
-import Theatre
-import Screen
-import Movie
+from model import (
+    Theatre,
+    Movie,
+    Screen
+)
 
 class Show:
 
