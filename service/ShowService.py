@@ -18,6 +18,7 @@ class ShowService:
         movie_class_obj = self.movie_repositoy_class_obj.get(movie_id)
         show_class_obj = Show(show_id, theatre_class_obj, screen_class_obj, movie_class_obj, start_datetime, end_datetime)
         self.show_repositoy_class_obj.save(show_class_obj)
+        return show_class_obj
     
     def getShow(self, show_id: str):
         self.show_repositoy_class_obj.get(show_id)

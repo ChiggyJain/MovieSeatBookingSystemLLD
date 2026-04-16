@@ -47,17 +47,17 @@ def Demo():
     theatre_service_class_obj.addScreen(threatreId, s1_class_obj)
 
     # adding regular seats in given threatre + screen only
+    theatre_service_class_obj.addSeat(threatreId, screenId, RegularSeat("s1-1", 150))
     theatre_service_class_obj.addSeat(threatreId, screenId, RegularSeat("s1-2", 150))
     theatre_service_class_obj.addSeat(threatreId, screenId, RegularSeat("s1-3", 150))
     theatre_service_class_obj.addSeat(threatreId, screenId, RegularSeat("s1-4", 150))
     theatre_service_class_obj.addSeat(threatreId, screenId, RegularSeat("s1-5", 150))
     theatre_service_class_obj.addSeat(threatreId, screenId, RegularSeat("s1-6", 150))
     theatre_service_class_obj.addSeat(threatreId, screenId, RegularSeat("s1-7", 150))
-    theatre_service_class_obj.addSeat(threatreId, screenId, RegularSeat("s1-8", 150))
 
     # adding recliner seats in given threatre + screen only
+    theatre_service_class_obj.addSeat(threatreId, screenId, ReclinerSeat("s1-8", 300))
     theatre_service_class_obj.addSeat(threatreId, screenId, ReclinerSeat("s1-9", 300))
-    theatre_service_class_obj.addSeat(threatreId, screenId, ReclinerSeat("s1-10", 300))
 
     # creating movie
     movieId = "m1"
@@ -76,6 +76,8 @@ def Demo():
     for eachShowDetails in show_list:
         print(eachShowDetails)
 
+    print(f"==== Demo2: user book seats ========")
+    booking_class_obj = booking_service_class_obj.createBooking("UserID1", show1, ["s1-1", "s1-2"])
 
 
 Demo()
