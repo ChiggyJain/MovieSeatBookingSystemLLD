@@ -20,13 +20,13 @@ class TheatreService:
         self.threatre_repositoy_class_obj.get(theatre_id)
 
     def addScreen(self, theatre_id: str, screen_class_obj):
-        threatre_class_obj = self.threatre_repositoy_class_obj.get(theatre_id, None)
+        threatre_class_obj = self.threatre_repositoy_class_obj.get(theatre_id)
         if threatre_class_obj == None:
             raise Exception (f"Unable to add screen in given Threatre-ID: {theatre_id}")
         threatre_class_obj.addScreen(screen_class_obj)
 
     def addSeat(self, theatre_id: str, screen_id: str, seat_class_obj: Seat):
-        threatre_class_obj = self.threatre_repositoy_class_obj.get(theatre_id, None)
+        threatre_class_obj = self.threatre_repositoy_class_obj.get(theatre_id)
         if threatre_class_obj == None:
             raise Exception (f"Unable to add seat in given Threatre-ID: {theatre_id}, Screen-ID: {screen_id}")
         screen_class_obj = threatre_class_obj.getScreen(screen_id)
