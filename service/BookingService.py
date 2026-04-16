@@ -5,6 +5,9 @@ from model import Show
 from typing import List
 from model import Booking
 import uuid
+from enums import BookingStatus
+from enums.PaymentType import PaymentType
+
 
 class BookingService:
     
@@ -30,8 +33,23 @@ class BookingService:
 
         # creating booking model object
         booking_class_obj = Booking(
-            str(uuid.uuid4())
+            str(uuid.uuid4()), user_id, show_class_obj,
+            seatIds, BookingStatus.CREATED, None, totalPrice
         )
+        self.booking_repository_class_obj.save(booking_class_obj)
+        print(f"BookingCreated: {booking_class_obj.getBookingDetails()}")
 
+        return booking_class_obj
+    
+
+    def confirmBooking(self, booking_class_obj, payment_type: PaymentType):
+
+        if booking_class_obj.getBookingStatus()!=BookingStatus.CREATED:
+            raise Exception (f"BookingID: {booking_class_obj.getBookingId()} is not in a valid state for confirmation")
         
-        pass
+        for eachBookingSeatId in booking_class_obj.getBookingSeatId():
+            keyStr = booking_class_obj.show_class_obj.getShowId() + ":" + eachBookingSeatId
+            if self.lock_provider_class_obj.isLockExpired(keyStr) or not self.lock_provider_class_obj.isLockedBy(keyStr, booking_class_obj.getBookingUserId()):
+                raise Exception (f"UserID: {booking_class_obj.getBookingUserId()}, SeatID: {eachBookingSeatId} is temporarily unvailable")
+
+        booking_class_obj.setBookingPaymentType(payment_type)        
