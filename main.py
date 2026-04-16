@@ -30,7 +30,7 @@ def Demo():
     # service classes object
     theatre_service_class_obj = TheatreService(threatre_repository_class_obj)
     movie_service_class_obj = MovieService(movie_repository_class_obj)
-    show_service_class_obj = ShowService(show_repository_class_obj, TheatreRepository, MovieRepository)
+    show_service_class_obj = ShowService(show_repository_class_obj, threatre_repository_class_obj, movie_repository_class_obj)
     booking_service_class_obj = BookingService(inmemory_lock_provider_class_obj, booking_repository_class_obj)
 
     # creating theatre

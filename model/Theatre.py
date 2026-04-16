@@ -14,5 +14,5 @@ class Theatre:
     def getScreen(self, screenId: str):
         return self.screens.get(screenId, None)
 
-    def getTheatreId(self):
+    def getThreatreId(self):
         return self.theatre_id

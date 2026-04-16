@@ -16,7 +16,7 @@ class Show:
     
     def printShowDetailsById(self, show_id: str):
         if self.show_id == show_id:
-            print(f"ShowID: {show_id}, ThreatreID: {self.theatre_class_obj.getTheatreId()}, ScreenID: {self.screen_class_obj.getScreenId()}, MovieID: {self.movie_class_obj.getMovieId()}, StartTime: {self.start_datetime}, EndTime: {self.end_datetime}")
+            print(f"ShowID: {show_id}, ThreatreID: {self.theatre_class_obj.getThreatreId()}, ScreenID: {self.screen_class_obj.getScreenId()}, MovieID: {self.movie_class_obj.getMovieId()}, StartTime: {self.start_datetime}, EndTime: {self.end_datetime}")
         else:
             print(f"No show details")
     
