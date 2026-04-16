@@ -1,5 +1,5 @@
 
-from strategy.locking import LockProvider
+from strategy.locking.LockProvider import LockProvider
 import time
 
 class Expiry:

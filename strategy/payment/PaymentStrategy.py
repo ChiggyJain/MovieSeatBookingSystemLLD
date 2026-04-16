@@ -1,6 +1,6 @@
 
 from abc import ABC, abstractmethod
-from model import Booking
+from model.Booking import Booking
 
 class PaymentStrategy(ABC):
     @abstractmethod

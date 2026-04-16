@@ -1,6 +1,6 @@
 
-from strategy.payment import PaymentStrategy
-from model import Booking
+from strategy.payment.PaymentStrategy import PaymentStrategy
+from model.Booking import Booking
 
 class CardPaymentStrategy(PaymentStrategy):
     
