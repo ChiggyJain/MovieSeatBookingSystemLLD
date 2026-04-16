@@ -63,12 +63,12 @@ def Demo():
     movieId = "m1"
     movieName = "Interstellar"
     durationMin = 100
-    movie_added_status = MovieService.createMovie(movieId, movieName, durationMin)
+    movie_added_status = movie_service_class_obj.createMovie(movieId, movieName, durationMin)
 
     # scheduling the show details
     showId = "show1"
     startDateTime = (datetime.now()).strftime("%Y-%m-%d %H:%M:%S")
-    endDateTime = (datetime.now()) + timedelta(hours=2).strftime("%Y-%m-%d %H:%M:%S")
+    endDateTime = (datetime.now() + timedelta(hours=2)).strftime("%Y-%m-%d %H:%M:%S")
     show1 = show_service_class_obj.createShow(showId, threatreId, screenId, movieId, startDateTime, endDateTime)
 
     print(f"==== Demo1: Search Shows for Movie ========")
